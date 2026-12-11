@@ -33,8 +33,8 @@ export const nav = [
 export const heroFacts = [
   {
     term: 'Now',
-    detail: 'Junior Developer (MIS), South Point & Company',
-    note: 'Since June 2026',
+    detail: 'Full Stack Engineer, Systemstar',
+    note: 'Since December 2026',
   },
   {
     term: 'Focus',
@@ -53,11 +53,19 @@ export const heroFacts = [
 
 export const experience = [
   {
+    role: 'Full Stack Engineer',
+    company: 'Systemstar',
+    start: 'Dec 2026',
+    end: 'Present',
+    current: true,
+    summary: 'Recently joined as a full stack engineer. So far I’ve been building and testing APIs.',
+  },
+  {
     role: 'Junior Developer (MIS)',
     company: 'South Point & Company',
     start: 'Jun 2026',
-    end: 'Present',
-    current: true,
+    end: 'Oct 2026',
+    current: false,
     summary:
       'Joined to build and own the company’s internal MIS — the system that tracks business data, generates management reports, and gives department heads visibility into their operations without needing to ask someone to pull a spreadsheet.',
     highlights: [
@@ -182,7 +190,7 @@ export const skills = [
 
 export const about = {
   paragraphs: [
-    'I studied Computer Engineering at PSIT Kanpur and now work as a Junior Developer on the MIS team at South Point & Company. Most of my time goes into writing backend services, designing databases and building web apps end to end. I care a lot about code that’s clean, well-structured and easy for someone else to pick up.',
+    'I studied Computer Engineering at PSIT Kanpur and now work as a full stack engineer at Systemstar, after building MIS and reporting systems at South Point & Company. Most of my time goes into writing backend services, designing databases and building web apps end to end. I care a lot about code that’s clean, well-structured and easy for someone else to pick up.',
     'Whether it’s a REST API, a relational schema or a frontend dashboard, I try to keep things simple and well organised. I’m comfortable across the stack and enjoy problems that have a real impact on how people work.',
   ],
   education: {

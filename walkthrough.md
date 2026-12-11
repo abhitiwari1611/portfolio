@@ -1,35 +1,40 @@
-# Walkthrough - Developer Portfolio React.js Conversion
+# Portfolio — architecture notes
 
-We have successfully migrated the static portfolio into a modern React.js web application built with Vite, splitting the monolithic HTML/CSS/JS code into clean, modular, and maintainable component blocks.
+React 18 + Vite 5. Static content, prerendered to HTML at build time and hydrated on the client.
 
----
+## Commands
 
-## 🚀 Accomplished Work
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server (client-rendered, no prerender) |
+| `npm run build` | Client build → SSR build of `src/entry-server.jsx` → `scripts/prerender.js` injects the rendered markup into `dist/index.html` |
+| `npm run preview` | Serve `dist/` locally |
 
-1. **Framework & Configurations (`package.json`, `vite.config.js`)**:
-   - Initialized Vite + React package configurations.
-   - Configured dev server and production build scripts.
-   - Verified that the production build compiles successfully via Vite (`npm run build`).
+## Layout
 
-2. **Folder Reorganization**:
-   - Relocated static assets to the `public/` directory so they remain fully accessible at their previous relative paths:
-     - Project screenshots: `public/images/`
-     - Downloadable resume PDFs: `public/AbhishekTiwari_SoftwareEngineer.pdf`, `public/resume.pdf`
-     - Print-friendly layout: `public/resume.html`
-   - Created `src/` and `src/components/` folders to host the React application code.
+```
+index.html                 Meta/OG/JSON-LD, inline no-flash theme script
+public/                    Résumé PDF, portrait, favicon.svg, og.png
+scripts/prerender.js       Build-time static render
+src/
+  data/content.js          ALL copy, links and figures — edit content here only
+  main.jsx                 Fonts + global CSS; hydrateRoot (prod) / createRoot (dev)
+  entry-server.jsx         renderToString entry used by the prerender step
+  App.jsx                  Section order
+  styles/tokens.css        Colour (dark/light), type scale, spacing, motion tokens
+  styles/base.css          Reset, typography, layout grid, buttons/links, reveal, a11y
+  hooks/                   useTheme, useReveal, useActiveSection, useLocalTime
+  components/              One component + co-located CSS per section
+    Section.jsx            Numbered section shell (sticky label column ≥1200px)
+    Icon.jsx               Inline SVG icons (no icon CDN)
+    projects/              ProjectCase + PipelineFigure
+```
 
-3. **Core Entrypoints (`index.html`, `main.jsx`, `App.jsx`)**:
-   - Rewrote `index.html` as the entrypoint container containing `<div id="root"></div>` mounting the React DOM.
-   - Wired `main.jsx` to render `<App />` and import global styles.
-   - Ported global layout wrappers, status banner, and the scroll reveal animation system into `App.jsx`.
+## Conventions
 
-4. **Modular React Components (`src/components/`)**:
-   - **`CanvasParticles.jsx`**: Ported the HTML5 canvas background particle script to React, wrapping canvas initialization and animation loop inside a cleanup-safe `useEffect` hook.
-   - **`Navbar.jsx`**: Restructured navigation links and mobile toggle states declaratively using React `useState` hooks.
-   - **`Hero.jsx`**: Isolated hero tag banner, profile visual tags, download buttons, and fully ported the title scrambled typing animation script.
-   - **`Experience.jsx`**: Ported professional employment timelines and tag metrics.
-   - **`About.jsx`**: Divided professional overview paragraph columns, key metrics, Pranveer Singh Institute of Technology history, certifications list, and extracurricular captains cards.
-   - **`Skills.jsx`**: Isolated capability categories and matrix sliders.
-   - **`Projects.jsx`**: Refactored the projects grid to dynamically map and render the 6 active projects, tags, metrics, and source URLs.
-   - **`Contact.jsx`**: Integrated direct FormSubmit.co email actions, AJAX posting, validation states, loading submit icons, and simulated feedback overlays.
-   - **`Footer.jsx`**: Wrapped footer copyrights and live system operational telemetry.
+- **Content is data.** Components never hard-code facts; every metric in `content.js` carries the context it was measured in. Only add numbers you can back up.
+- **Hydration-safe rendering.** Nothing in a component's first render may read `window`, `document`, `localStorage` or the current time. Read them in `useEffect` (see `useTheme`, `useLocalTime`).
+- **Theme** is resolved before first paint by the inline script in `index.html` (`html[data-theme]`); CSS does the rest. Both themes meet WCAG AA.
+- **Motion** is CSS-only and progressive: `.reveal` content is hidden only when `html.js` is present and reduced motion is not requested; a 4 s failsafe un-hides it if the bundle never runs.
+- **Contact form** posts JSON to FormSubmit (`formsubmit.co/ajax/<email>`) with a `_honey` spam trap.
+- **Links:** only link repositories that exist. The three analytics projects have no public repo, so none are linked.

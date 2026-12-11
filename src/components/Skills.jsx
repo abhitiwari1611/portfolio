@@ -1,53 +1,27 @@
-import React, { useEffect } from 'react';
+import Section from './Section';
+import { skills } from '../data/content';
+import './Skills.css';
 
-function Skills() {
-  useEffect(() => {
-    if (window.lucide) window.lucide.createIcons();
-  }, []);
-
-  const categories = [
-    {
-      label: 'Languages',
-      skills: ['Python', 'JavaScript', 'C++', 'SQL'],
-    },
-    {
-      label: 'Frameworks & Libraries',
-      skills: ['React', 'Node.js', 'Express', 'Flask', 'TensorFlow', 'Keras', 'Scikit-learn', 'Streamlit'],
-    },
-    {
-      label: 'Databases',
-      skills: ['PostgreSQL', 'MySQL', 'SQLite'],
-    },
-    {
-      label: 'Tools & Workflow',
-      skills: ['Git', 'GitHub', 'VS Code', 'IntelliJ IDEA', 'Jupyter', 'Power BI', 'Agile / Scrum'],
-    },
-  ];
-
+export default function Skills() {
   return (
-    <section id="skills" className="section-padding scroll-reveal">
-      <div className="section-header">
-        <span className="subtitle">Stack</span>
-        <h2 className="section-title">Skills</h2>
-      </div>
-
-      {/* No card grid — inline category rows separated by rules */}
-      <div id="skills-container" className="skills-grid">
-        {categories.map((cat) => (
-          <div key={cat.label} className="skill-category">
-            <div className="category-header">
-              <h3>{cat.label}</h3>
-            </div>
-            <div className="skill-badges">
-              {cat.skills.map((skill) => (
-                <span key={skill} className="skill-badge">{skill}</span>
+    <Section
+      id="stack"
+      number="03"
+      title="Stack"
+      deck="Languages, frameworks and tools from my work and projects. No proficiency bars — the projects are the evidence."
+    >
+      <div className="stack">
+        {skills.map((group, i) => (
+          <div key={group.group} className="stack__group reveal" style={{ '--reveal-i': i % 3 }}>
+            <h3 className="stack__label meta">{group.group}</h3>
+            <ul className="stack__items">
+              {group.items.map((item) => (
+                <li key={item}>{item}</li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }
-
-export default Skills;

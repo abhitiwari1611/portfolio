@@ -1,150 +1,89 @@
-import React, { useEffect, useRef } from 'react';
+import Icon from './Icon';
+import { heroFacts, profile } from '../data/content';
+import { useLocalTime } from '../hooks/useLocalTime';
+import './Hero.css';
 
-function Hero() {
-  const scrambleRef = useRef(null);
-
-  useEffect(() => {
-    const target = scrambleRef.current;
-    if (!target) return;
-
-    const phrases = [
-      'Software Engineer',
-      'Full-Stack Developer',
-      'Backend Developer',
-      'Systems & MIS Developer',
-      'Computer Engineering Student',
-    ];
-
-    class TextScrambler {
-      constructor(el) {
-        this.el = el;
-        this.chars = '!<>-_\\/[]{}—=+*^?#________';
-        this.update = this.update.bind(this);
-      }
-      setText(newText) {
-        const oldText = this.el.innerText;
-        const length = Math.max(oldText.length, newText.length);
-        const promise = new Promise((resolve) => (this.resolve = resolve));
-        this.queue = [];
-        for (let i = 0; i < length; i++) {
-          const from = oldText[i] || '';
-          const to = newText[i] || '';
-          const start = Math.floor(Math.random() * 40);
-          const end = start + Math.floor(Math.random() * 40);
-          this.queue.push({ from, to, start, end });
-        }
-        cancelAnimationFrame(this.frameId);
-        this.frame = 0;
-        this.update();
-        return promise;
-      }
-      update() {
-        let output = '';
-        let complete = 0;
-        for (let i = 0, n = this.queue.length; i < n; i++) {
-          let { from, to, start, end, char } = this.queue[i];
-          if (this.frame >= end) {
-            complete++;
-            output += to;
-          } else if (this.frame >= start) {
-            if (!char || Math.random() < 0.28) {
-              char = this.randomChar();
-              this.queue[i].char = char;
-            }
-            output += `<span class="scramble-effect">${char}</span>`;
-          } else {
-            output += from;
-          }
-        }
-        this.el.innerHTML = output;
-        if (complete === this.queue.length) {
-          this.resolve();
-        } else {
-          this.frameId = requestAnimationFrame(this.update);
-          this.frame++;
-        }
-      }
-      randomChar() {
-        return this.chars[Math.floor(Math.random() * this.chars.length)];
-      }
-      destroy() {
-        cancelAnimationFrame(this.frameId);
-      }
-    }
-
-    const scrambler = new TextScrambler(target);
-    let counter = 0;
-    let isMounted = true;
-    let timeoutId;
-
-    const nextPhrase = () => {
-      if (!isMounted) return;
-      scrambler.setText(phrases[counter]).then(() => {
-        if (isMounted) timeoutId = setTimeout(nextPhrase, 3000);
-      });
-      counter = (counter + 1) % phrases.length;
-    };
-
-    nextPhrase();
-
-    const heroSec = document.getElementById('hero');
-    if (heroSec) heroSec.classList.add('active');
-
-    if (window.lucide) window.lucide.createIcons();
-
-    return () => {
-      isMounted = false;
-      scrambler.destroy();
-      clearTimeout(timeoutId);
-    };
-  }, []);
+export default function Hero() {
+  const time = useLocalTime(profile.timeZone);
 
   return (
-    <section id="hero" className="hero-section">
-      <div className="hero-content">
-        {/* Status indicator — not a pill, just a label with a pulse dot */}
-        <div className="hero-tag-glow">
-          Currently @ South Point &amp; Company · Open to what&apos;s next
-        </div>
-
-        <h1 className="hero-title">Abhishek<br />Tiwari</h1>
-
-        <div className="hero-subtitle">
-          <span id="scramble-prefix">— </span>
-          <span id="scramble-target" ref={scrambleRef} className="text-gradient">
-            Full-Stack Developer
+    <section id="top" className="hero" aria-labelledby="hero-name">
+      <div className="wrap">
+        <div className="hero__dateline meta">
+          <span>{profile.role}</span>
+          <span className="hero__dateline-mid">
+            {profile.location}
+            <span aria-hidden="true"> — </span>
+            <time className="hero__clock tabular" dateTime={time?.date.toISOString()}>
+              {time ? `${time.label} IST` : 'IST'}
+            </time>
+          </span>
+          <span className="hero__dateline-end" suppressHydrationWarning>
+            Portfolio · {new Date().getFullYear()}
           </span>
         </div>
 
-        <p className="hero-desc">
-          Computer Engineering student at PSIT Kanpur, building MIS systems at
-          South Point &amp; Company. I write backend services, design databases, and
-          ship full-stack applications that are fast, maintainable, and actually work.
-        </p>
+        <h1 id="hero-name" className="hero__name">
+          <span className="hero__line">
+            <span>{profile.firstName}</span>
+          </span>{' '}
+          <span className="hero__line">
+            <span>{profile.lastName}</span>
+          </span>
+        </h1>
 
-        <div className="hero-actions">
-          <a href="#projects-container" className="btn btn-primary">
-            See my work <i data-lucide="arrow-right"></i>
-          </a>
-          <a
-            href="/AbhishekTiwari_SoftwareEngineer.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-text"
-          >
-            View CV <i data-lucide="external-link"></i>
-          </a>
-        </div>
-      </div>
+        <div className="hero__grid">
+          <div className="hero__intro">
+            <p className="hero__lede">
+              I build the systems behind the numbers — <em>databases, APIs and data pipelines</em> that turn raw
+              records into reports people can act on.
+            </p>
+            <p className="hero__body">
+              Junior Developer on the MIS team at South Point &amp; Company. I write backend services, design
+              relational schemas and ship full-stack applications that are fast, maintainable, and actually work.
+            </p>
+            <div className="hero__actions">
+              <a href="#projects" className="btn btn--solid">
+                See selected work
+                <Icon name="arrow-down" size={15} />
+              </a>
+              <a href={profile.resume} className="btn btn--line" target="_blank" rel="noopener">
+                Résumé (PDF)
+                <Icon name="arrow-up-right" size={15} />
+              </a>
+            </div>
+          </div>
 
-      <div className="hero-visual">
-        <div className="hero-avatar-wrapper">
-          <div className="hero-avatar-glow"></div>
-          <img src="/images/profile.webp" alt="Abhishek Tiwari" className="hero-avatar" fetchpriority="high" />
+          <figure className="hero__portrait">
+            <div className="hero__frame">
+              <img
+                src="/images/profile.webp"
+                alt="Portrait of Abhishek Tiwari"
+                width="819"
+                height="1024"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span className="meta">Fig. 1</span>
+              <span>Abhishek Tiwari</span>
+            </figcaption>
+          </figure>
         </div>
+
+        <dl className="hero__facts">
+          {heroFacts.map((fact) => (
+            <div key={fact.term} className="hero__fact">
+              <dt className="meta">{fact.term}</dt>
+              <dd>
+                {fact.detail}
+                {fact.note && <span className="hero__fact-note">{fact.note}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
 }
-
-export default Hero;

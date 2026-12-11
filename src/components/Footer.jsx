@@ -1,74 +1,77 @@
-import React from 'react';
+import Icon from './Icon';
+import { nav, profile } from '../data/content';
+import './Footer.css';
 
-function Footer() {
-  const navLinks = [
-    { label: 'About', href: '#about-card' },
-    { label: 'Experience', href: '#experience-card' },
-    { label: 'Skills', href: '#skills-container' },
-    { label: 'Projects', href: '#projects-container' },
-    { label: 'Contact', href: '#contact-card' },
-  ];
-
-  const externalLinks = [
-    { label: 'GitHub', href: 'https://github.com/abhitiwari1611' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/abhitiwari1611/' },
-    { label: 'Email', href: 'mailto:abhiofficial1611@gmail.com' },
-    { label: 'Resume (PDF)', href: '/AbhishekTiwari_SoftwareEngineer.pdf' },
-  ];
+export default function Footer() {
+  const year = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
-      <div className="footer-body">
-        {/* Brand column */}
-        <div className="footer-brand">
-          <a href="#" className="footer-logo">Abhishek<span>.</span></a>
-          <p className="footer-tagline">
-            Software engineer. Computer Engineering student at PSIT Kanpur.
-            Building systems that work, not just ones that look like they do.
-          </p>
-        </div>
+      <div className="wrap">
+        <div className="site-footer__grid">
+          <div className="site-footer__sign">
+            <p className="site-footer__name">{profile.name}</p>
+            <p className="site-footer__role">
+              {profile.role} · {profile.location}
+            </p>
+          </div>
 
-        {/* Navigation column */}
-        <div className="footer-col">
-          <h4>Navigation</h4>
-          <ul>
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
+          <nav className="site-footer__col" aria-label="Footer">
+            <h2 className="meta">Sections</h2>
+            <ul>
+              {nav.map((item) => (
+                <li key={item.id}>
+                  <a className="link" href={`#${item.id}`}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-        {/* External / Contact column */}
-        <div className="footer-col">
-          <h4>Connect</h4>
-          <ul>
-            {externalLinks.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  target={link.href.startsWith('http') || link.href.startsWith('/') ? '_blank' : undefined}
-                  rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                >
-                  {link.label}
+          <div className="site-footer__col">
+            <h2 className="meta">Elsewhere</h2>
+            <ul>
+              <li>
+                <a className="link" href={profile.links.github} target="_blank" rel="noopener noreferrer">
+                  GitHub
                 </a>
               </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+              <li>
+                <a className="link" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a className="link" href={`mailto:${profile.email}`}>
+                  Email
+                </a>
+              </li>
+              <li>
+                <a className="link" href={profile.resume} target="_blank" rel="noopener">
+                  Résumé (PDF)
+                </a>
+              </li>
+            </ul>
+          </div>
 
-      <div className="footer-bottom">
-        <p className="footer-copyright">
-          © {new Date().getFullYear()} Abhishek Tiwari. All rights reserved.
-        </p>
-        <div className="footer-meta">
-          <span>Handcrafted in Kanpur, India</span>
+          <div className="site-footer__col site-footer__colophon">
+            <h2 className="meta">Colophon</h2>
+            <p>
+              Set in Newsreader and IBM Plex. Built with React and Vite, self-hosted fonts, no trackers.
+            </p>
+          </div>
+        </div>
+
+        <div className="site-footer__base">
+          <p className="mono" suppressHydrationWarning>
+            © {year} {profile.name}
+          </p>
+          <a className="link site-footer__top" href="#top">
+            Back to top <Icon name="arrow-up" size={14} />
+          </a>
         </div>
       </div>
     </footer>
   );
 }
-
-export default Footer;

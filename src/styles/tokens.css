@@ -1,0 +1,108 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Design tokens — "Technical Broadsheet"
+   Ink on warm paper, one vermilion signal colour. Every text/background pair
+   below meets WCAG AA (4.5:1) in both themes.
+   ────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Type families */
+  --font-display: 'Newsreader Variable', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
+  --font-body: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  /* Type scale — fluid, anchored at 375px and 1440px viewports */
+  --fs-mast: clamp(3.75rem, 1.6rem + 9.6vw, 10rem);
+  --fs-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --fs-h2: clamp(1.875rem, 1.45rem + 1.7vw, 2.875rem);
+  --fs-lede: clamp(1.5rem, 1.15rem + 1.4vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-meta: 0.75rem;
+
+  --lh-tight: 1.02;
+  --lh-snug: 1.2;
+  --lh-body: 1.65;
+
+  /* Spacing — 4px base */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+
+  /* Layout */
+  --max: 1320px;
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+  --col-gap: clamp(1rem, 0.5rem + 1.5vw, 1.5rem);
+  --nav-h: 64px;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* Shape */
+  --radius-sm: 2px;
+  --radius: 4px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 600ms;
+  --dur-4: 900ms;
+}
+
+/* Dark — default when the OS has no preference */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #12110e;
+  --paper-2: #1a1915;
+  --paper-3: #23221d;
+  --ink: #ece8df;
+  --ink-2: #b3aea2;
+  --ink-3: #8c877b;
+  --rule: rgba(236, 232, 223, 0.12);
+  --rule-strong: rgba(236, 232, 223, 0.28);
+  --signal: #ff6b3d;
+  --signal-ink: #160c07;
+  --signal-wash: rgba(255, 107, 61, 0.12);
+  --grid-dot: rgba(236, 232, 223, 0.09);
+  --portrait-filter: grayscale(1) contrast(1.05) brightness(0.92);
+  --selection: rgba(255, 107, 61, 0.35);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --paper: #f4f1e9;
+  --paper-2: #ebe7dc;
+  --paper-3: #e0dbcd;
+  --ink: #17160f;
+  --ink-2: #47443b;
+  --ink-3: #6b675c;
+  --rule: rgba(23, 22, 15, 0.13);
+  --rule-strong: rgba(23, 22, 15, 0.32);
+  --signal: #b5380c;
+  --signal-ink: #fff8f1;
+  --signal-wash: rgba(181, 56, 12, 0.09);
+  --grid-dot: rgba(23, 22, 15, 0.11);
+  --portrait-filter: grayscale(1) contrast(1.02);
+  --selection: rgba(181, 56, 12, 0.22);
+}
+
+/*
+ * Width-matched fallback so serif text barely reflows when the web font swaps
+ * in. Measured: Newsreader sets at ~100% of Georgia's width at display optical
+ * sizes and ~95% at text sizes; 98% splits the difference.
+ */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia');
+  size-adjust: 98%;
+  ascent-override: 96%;
+  descent-override: 26%;
+}

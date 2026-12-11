@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #12110e; }
+    text { fill: #ece8df; }
+    @media (prefers-color-scheme: light) {
+      rect { fill: #f4f1e9; }
+      text { fill: #17160f; }
+    }
+  </style>
+  <rect width="32" height="32" rx="3"/>
+  <text x="16" y="21.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" letter-spacing="-0.5">AT</text>
+  <circle cx="26" cy="6" r="2.2" fill="#ff6b3d"/>
+</svg>

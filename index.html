@@ -1,36 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abhishek Tiwari — Software Engineer</title>
 
+    <!-- Resolve theme and enable reveal styles before first paint (prevents a flash of the wrong theme). -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var theme = 'dark';
+            try {
+                var stored = localStorage.getItem('theme');
+                theme = stored === 'light' || stored === 'dark'
+                    ? stored
+                    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            } catch (e) { /* storage unavailable */ }
+            root.setAttribute('data-theme', theme);
+            root.classList.add('js');
+            // Failsafe: if the app bundle never runs, un-hide reveal-animated content.
+            setTimeout(function () { if (!window.__appReady) root.classList.remove('js'); }, 4000);
+        })();
+    </script>
+
     <!-- SEO -->
-    <meta name="description" content="Abhishek Tiwari is a software engineer and Computer Engineering student at PSIT Kanpur, currently building MIS systems at South Point & Company. Full-stack, backend, and data engineering.">
+    <meta name="description" content="Abhishek Tiwari is a software engineer in Kanpur, India, building MIS systems at South Point & Company. Backend services, relational databases, data pipelines and full-stack web applications.">
     <meta name="author" content="Abhishek Tiwari">
+    <meta name="theme-color" content="#12110e">
+    <link rel="canonical" href="https://portfolio-psi-dun-84.vercel.app/">
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="profile">
     <meta property="og:title" content="Abhishek Tiwari — Software Engineer">
-    <meta property="og:description" content="Full-stack engineer. Backend systems. Data pipelines. Currently at South Point & Company.">
-    <meta property="og:url" content="https://abhitiwari.dev">
+    <meta property="og:description" content="Backend services, databases and data pipelines. Currently building MIS systems at South Point & Company.">
+    <meta property="og:url" content="https://portfolio-psi-dun-84.vercel.app/">
     <meta property="og:site_name" content="Abhishek Tiwari">
+    <meta property="og:image" content="https://portfolio-psi-dun-84.vercel.app/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Abhishek Tiwari — Software Engineer. Backend services, databases and data pipelines.">
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Abhishek Tiwari — Software Engineer">
-    <meta name="twitter:description" content="Full-stack engineer. Backend systems. Data pipelines. Currently at South Point & Company.">
+    <meta name="twitter:description" content="Backend services, databases and data pipelines. Currently building MIS systems at South Point & Company.">
+    <meta name="twitter:image" content="https://portfolio-psi-dun-84.vercel.app/og.png">
 
-    <!-- Favicon — SVG monogram -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0c0e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23e8c547'%3EAT%3C/text%3E%3C/svg%3E">
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abhishek Tiwari",
+        "jobTitle": "Software Engineer",
+        "worksFor": { "@type": "Organization", "name": "South Point & Company" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Pranveer Singh Institute of Technology" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Kanpur", "addressCountry": "IN" },
+        "url": "https://portfolio-psi-dun-84.vercel.app/",
+        "sameAs": [
+            "https://github.com/abhitiwari1611",
+            "https://www.linkedin.com/in/abhitiwari1611/"
+        ]
+    }
+    </script>
 
-    <!-- Fonts: Instrument Serif (display) + DM Sans (body) + JetBrains Mono (code) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <!-- Favicon — monogram -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
     <div id="root"></div>

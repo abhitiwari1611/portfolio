@@ -33,7 +33,7 @@ export const nav = [
 export const heroFacts = [
   {
     term: 'Now',
-    detail: 'Full Stack Engineer, Systemstar',
+    detail: 'Full Stack Engineer, SystemStar',
     note: 'Since December 2026',
   },
   {
@@ -54,7 +54,7 @@ export const heroFacts = [
 export const experience = [
   {
     role: 'Full Stack Engineer',
-    company: 'Systemstar',
+    company: 'SystemStar',
     start: 'Dec 2026',
     end: 'Present',
     current: true,
@@ -180,17 +180,17 @@ export const moreProjects = [
 ];
 
 export const skills = [
-  { group: 'Languages', items: ['Python', 'JavaScript', 'SQL', 'C++'] },
-  { group: 'Backend', items: ['Node.js', 'Express', 'Django', 'Flask', 'REST APIs', 'JWT authentication'] },
-  { group: 'Frontend', items: ['React', 'Streamlit', 'REST API integration'] },
-  { group: 'Databases', items: ['PostgreSQL', 'MySQL', 'SQLite', 'Schema design'] },
-  { group: 'Data & ML', items: ['Pandas', 'scikit-learn', 'TensorFlow', 'Keras', 'Power BI'] },
+  { group: 'Languages', items: ['JavaScript', 'Python', 'SQL', 'C++'] },
+  { group: 'Frontend', items: ['React', 'HTML', 'CSS', 'Tailwind CSS'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'NestJS', 'Django', 'Flask', 'REST APIs', 'JWT authentication'] },
+  { group: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQLite', 'Schema design'] },
+  { group: 'Data & ML', items: ['Pandas', 'scikit-learn', 'TensorFlow', 'Keras', 'Streamlit', 'Power BI'] },
   { group: 'Tools & practice', items: ['Git & GitHub', 'Postman', 'Jira', 'Jupyter', 'VS Code', 'IntelliJ IDEA', 'Agile / Scrum'] },
 ];
 
 export const about = {
   paragraphs: [
-    'I studied Computer Engineering at PSIT Kanpur and now work as a full stack engineer at Systemstar, after building MIS and reporting systems at South Point & Company. Most of my time goes into writing backend services, designing databases and building web apps end to end. I care a lot about code that’s clean, well-structured and easy for someone else to pick up.',
+    'I studied Computer Engineering at PSIT Kanpur and now work as a full stack engineer at SystemStar, after building MIS and reporting systems at South Point & Company. Most of my time goes into writing backend services, designing databases and building web apps end to end. I care a lot about code that’s clean, well-structured and easy for someone else to pick up.',
     'Whether it’s a REST API, a relational schema or a frontend dashboard, I try to keep things simple and well organised. I’m comfortable across the stack and enjoy problems that have a real impact on how people work.',
   ],
   education: {

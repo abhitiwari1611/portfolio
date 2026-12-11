@@ -207,7 +207,7 @@ export default function Contact() {
             Have a problem worth solving? <em>I’d like to hear about it.</em>
           </p>
           <p className="contact__sub">
-            I’m working full-time at Systemstar, but I’m always open to interesting problems, side projects
+            I’m working full-time at SystemStar, but I’m always open to interesting problems, side projects
             and what comes next. I usually reply within a day or two.
           </p>
 

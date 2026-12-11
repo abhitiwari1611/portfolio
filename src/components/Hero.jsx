@@ -39,7 +39,7 @@ export default function Hero() {
               records into reports people can act on.
             </p>
             <p className="hero__body">
-              Full stack engineer at Systemstar, previously building MIS and reporting systems at South Point &amp;
+              Full stack engineer at SystemStar, previously building MIS and reporting systems at South Point &amp;
               Company. I write backend services, design relational schemas and ship full-stack applications that are
               fast, maintainable, and actually work.
             </p>
